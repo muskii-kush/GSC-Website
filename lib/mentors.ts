@@ -19,14 +19,14 @@
  *    photo    Path to a square photo in /public, e.g. "/media/mentors/asha-rao.webp",
  *             or "" to show a plain placeholder with their initials.
  *    tracks   Any of: "Lending & Fintech", "Mobility & Road Safety",
- *             "Supply Chain", "Sovereign AI".
+ *             "Logistics & Supply Chain", "Sovereign AI".
  *
  *  Booking links and which startup gets which mentor are NOT kept here:
  *  this repository is public. They go in the private allocation file,
  *  see docs/MENTORS.md.
  */
 
-export const TRACKS = ["Lending & Fintech", "Mobility & Road Safety", "Supply Chain", "Sovereign AI"] as const;
+export const TRACKS = ["Lending & Fintech", "Mobility & Road Safety", "Logistics & Supply Chain", "Sovereign AI"] as const;
 export type Track = (typeof TRACKS)[number];
 
 export type Mentor = {
@@ -81,27 +81,27 @@ export const mentors: Mentor[] = [
     linkedin: "https://www.linkedin.com/in/nehal-siroya/", photo: "/media/mentors/nehal-siroya.webp", tracks: ["Lending & Fintech"],
   },
 
-  // ── Supply Chain ──
+  // ── Logistics & Supply Chain ──
   {
     id: "ravikiran-avvaru", name: "Dr. RaviKiran S. Avvaru", role: "Chief Digital & Data Officer (CDDO)", company: "Sundaram Clayton Limited",
     bio: "25+ years leading manufacturing digital transformation; drives Industry 4.0 with Private 5G, robotics, digital twins and AI.",
     expertise: ["Digital transformation", "Industrial AI", "IT-OT convergence", "Cybersecurity"],
     previously: "Apollo Tyres, Toyota Kirloskar Motor, ABB", education: "Andhra University; ISBM; IIM Bangalore and IIT Madras (executive programmes)",
-    linkedin: "https://www.linkedin.com/in/ravikiran-s-avvaru-phd-00619617/", photo: "/media/mentors/ravikiran-avvaru.webp", tracks: ["Supply Chain"],
+    linkedin: "https://www.linkedin.com/in/ravikiran-s-avvaru-phd-00619617/", photo: "/media/mentors/ravikiran-avvaru.webp", tracks: ["Logistics & Supply Chain"],
   },
   {
     id: "harsh-vardhan", name: "Harsh Vardhan", role: "Global Head of Digital Innovation", company: "Apollo Tyres Ltd.",
     bio: "Two decades in digital transformation; leads AI-first Industry 4.0/5.0 strategy at Apollo Tyres.",
     expertise: ["Digital transformation", "Enterprise AI", "Industry 4.0/5.0", "Manufacturing innovation", "Emerging technologies"],
     previously: "", education: "ESGCI, France (DBA, pursuing); ISB Hyderabad; IIIT Bangalore; NIT",
-    linkedin: "https://www.linkedin.com/in/harshvardhan-ai/", photo: "/media/mentors/harsh-vardhan.webp", tracks: ["Supply Chain"],
+    linkedin: "https://www.linkedin.com/in/harshvardhan-ai/", photo: "/media/mentors/harsh-vardhan.webp", tracks: ["Logistics & Supply Chain"],
   },
   {
     id: "rajat-sharma", name: "Rajat Sharma", role: "Builder, Expansion and Operations", company: "Cars24",
     bio: "Drives Cars24’s expansion into new regions and runs store, logistics and RTO operations; former Head of Logistics at Bira 91.",
     expertise: ["Retail expansion", "Supply chain", "Logistics", "Operations"],
     previously: "Bira 91, Hindustan Petroleum Corporation Limited (HPCL)", education: "Indian School of Business; Delhi Technological University",
-    linkedin: "https://www.linkedin.com/in/rajat-sharma-6a4828aa/", photo: "/media/mentors/rajat-sharma.webp", tracks: ["Supply Chain"],
+    linkedin: "https://www.linkedin.com/in/rajat-sharma-6a4828aa/", photo: "/media/mentors/rajat-sharma.webp", tracks: ["Logistics & Supply Chain"],
   },
 
   // ── Mobility & Road Safety ──

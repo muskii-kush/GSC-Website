@@ -13,7 +13,7 @@
  *  Each startup:
  *    name     Startup name, e.g. "Acme Robotics"
  *    track    One of: "Lending & Fintech", "Mobility & Road Safety",
- *             "Supply Chain", "Sovereign AI"
+ *             "Logistics & Supply Chain", "Sovereign AI"
  *    line     One line on what they are building (optional, "" to leave out)
  *    city     City (optional, "" to leave out)
  *    logo     Path to a logo in /public, e.g. "/media/startups/acme.png",
@@ -29,7 +29,7 @@ export const results: {
   startups: ShortlistedStartup[];
 } = {
   published: false,
-  announceDate: "1 December 2026",
+  announceDate: "2 December 2026",
   startups: [
     // { name: "Startup name", track: "Lending & Fintech", line: "What they are building.", city: "Bengaluru", logo: "" },
   ],
