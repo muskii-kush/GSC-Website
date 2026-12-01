@@ -1,0 +1,12 @@
+{
+  "bookingLinks": {
+    "monica-jasuja": "https://calendar.google.com/calendar/u/0/appointments/schedules/PASTE-LINK",
+    "harsh-vardhan": "",
+    "piyush-narula": "",
+    "jayesh": ""
+  },
+  "startups": {
+    "GSC27-1A2B3C4D": "monica-jasuja",
+    "GSC27-5E6F7A8B": "harsh-vardhan"
+  }
+}

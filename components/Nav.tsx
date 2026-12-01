@@ -3,7 +3,27 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 import { CONTACT, gmailLink } from "@/lib/content";
 
-export default function Nav({ base = "", page }: { base?: string; page?: "more" | "joining" }) {
+/** The moving partner ribbon at the top of every page (Cars24 sits on the cover instead). */
+const RIBBON = [
+  { label: "Government partners", logos: [
+    { src: "/media/dpiit.webp", alt: "DPIIT Startup India", cls: "lbm-dpiit" },
+    { src: "/media/meity.svg", alt: "MeitY Startup Hub", cls: "lbm-meity" },
+  ] },
+  { label: "Industry partners", logos: [
+    { src: "/media/spf.webp", alt: "Startup Policy Forum", cls: "lbm-spf" },
+    { src: "/media/elevenlabs.webp", alt: "ElevenLabs", cls: "lbm-elevenlabs" },
+    { src: "/media/sarvam.webp", alt: "Sarvam AI", cls: "lbm-sarvam" },
+    { src: "/media/hdfc.webp", alt: "HDFC Bank", cls: "lbm-hdfc" },
+  ] },
+  { label: "Incubation partners", logos: [
+    { src: "/media/sine-iitb.webp", alt: "SINE IIT Bombay", cls: "lbm-sine" },
+    { src: "/media/arai-amtif.webp", alt: "ARAI-AMTIF", cls: "lbm-arai" },
+    { src: "/media/aic-rntu.webp", alt: "AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University", cls: "lbm-aic" },
+    { src: "/media/iima.webp", alt: "IIMA Ventures", cls: "lbm-iima" },
+  ] },
+];
+
+export default function Nav({ base = "", page }: { base?: string; page?: "more" | "joining" | "mentors" | "results" }) {
   // On the "More" page the section links point back to the main page.
   const h = (hash: string) => `${base}${hash}`;
   const [scrolled, setScrolled] = useState(false);
@@ -43,44 +63,29 @@ export default function Nav({ base = "", page }: { base?: string; page?: "more" 
   return (
     <>
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
-      <div className="logo-bar">
-        <a href={h("#top")} className="lb-inner" aria-label="Grand Startup Challenge home">
-          <span className="lb-group lb-gov">
-            <span className="lb-cap">Government partners</span>
-            <span className="lb-logos">
-              <img src={asset("/media/dpiit.webp")} alt="DPIIT Startup India" className="lb-dpiit" />
-              <img src={asset("/media/meity.svg")} alt="MeitY Startup Hub" className="lb-meity" />
-            </span>
-          </span>
-          <span className="lb-sep lb-sep-host" aria-hidden="true" />
-          <span className="lb-group lb-host">
-            <span className="lb-cap" aria-hidden="true">&nbsp;</span>
-            <span className="lb-logos">
-              <img src={asset("/media/cars24.webp")} alt="Cars24" className="lb-cars24" />
-            </span>
-          </span>
-          <span className="lb-sep lb-sep-ind" aria-hidden="true" />
-          <span className="lb-group lb-ind">
-            <span className="lb-cap">Industry partners</span>
-            <span className="lb-logos">
-              <img src={asset("/media/spf.webp")} alt="Startup Policy Forum" className="lb-spf" />
-              <img src={asset("/media/delhivery.webp")} alt="Delhivery" className="lb-delhivery" />
-              <img src={asset("/media/elevenlabs.webp")} alt="ElevenLabs" className="lb-elevenlabs" />
-            </span>
-          </span>
-          <span className="lb-sep lb-sep-inc" aria-hidden="true" />
-          <span className="lb-group lb-inc">
-            <span className="lb-cap">Incubation partners</span>
-            <span className="lb-logos">
-              <img src={asset("/media/sine-iitb.webp")} alt="SINE IIT Bombay" className="lb-sine" />
-              <img src={asset("/media/arai-amtif.webp")} alt="ARAI-AMTIF" className="lb-arai" />
-              <img src={asset("/media/aic-rntu.webp")} alt="AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University" className="lb-aic" />
-            </span>
-          </span>
-        </a>
+      <div className="logo-bar lbm" role="region" aria-label="Our partners">
+        <div className="lbm-track">
+          {[0, 1].map((copy) => (
+            <div className="lbm-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {RIBBON.map((g) => (
+                <span className="lbm-group" key={g.label}>
+                  <span className="lbm-cap">{g.label}</span>
+                  {g.logos.map((l) => (
+                    <img key={l.src} src={asset(l.src)} alt={copy === 1 ? "" : l.alt} className={`lbm-logo ${l.cls}`} />
+                  ))}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       <div className="link-bar">
         <div className="link-inner">
+          {page && (
+            <a href="/" className="nav-home">
+              <span aria-hidden="true">←</span> Home
+            </a>
+          )}
           <button
             type="button"
             className={`menu-btn${menuOpen ? " is-open" : ""}`}
@@ -111,7 +116,8 @@ export default function Nav({ base = "", page }: { base?: string; page?: "more" 
         <a href={h("#tracks")} className={cls("#tracks")}>Tracks</a>
         <a href={h("#timeline")} className={cls("#timeline")}>Timeline</a>
         <a href={h("#partners")} className={cls("#partners")}>Partners</a>
-        <a className="menu-soon" aria-disabled="true">Mentors <span className="soon-badge">Announcing soon</span></a>
+        <a href="/mentors" className={page === "mentors" ? "is-current" : undefined}>Mentors</a>
+        <a href="/results" className={page === "results" ? "is-current" : undefined}>Results</a>
         <a href={h("#faq")} className={cls("#faq")}>FAQ</a>
         <a href="/joining" className={page === "joining" ? "is-current" : undefined}>The room</a>
         <div className="side-menu-foot">

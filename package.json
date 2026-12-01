@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:cloudflare": "node scripts/build-cloudflare-release.mjs",
-    "test:application": "node --test tests/application.test.mjs tests/submission.test.mjs",
+    "test:application": "node --test tests/application.test.mjs tests/submission.test.mjs tests/mentors.test.mjs",
     "dev": "node scripts/dev.mjs",
     "dev:api": "node scripts/dev.mjs --api-only",
     "build": "next build",

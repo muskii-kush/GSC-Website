@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import StarField from "@/components/StarField";
 import { asset } from "@/lib/asset";
 import { hero } from "@/lib/content";
+import { results } from "@/lib/results";
 
 // Full-screen opening banner: a moving brand glow behind one centred stack —
 // the GSC mark, the name (typed in letter by letter), the line (rising word by word),
@@ -25,8 +26,14 @@ export default function HeroBanner() {
       </div>
 
       <div className="banner-copy">
-        <div className="banner-mark" aria-hidden="true">
-          <img src={asset("/media/gsc-logo.jpg")} alt="" />
+        <div className="banner-brand">
+          <div className="banner-host">
+            <img src={asset("/media/cars24.webp")} alt="Cars24" className="banner-host-logo" />
+          </div>
+          <span className="banner-x" aria-hidden="true">×</span>
+          <div className="banner-mark" aria-hidden="true">
+            <img src={asset("/media/gsc-logo.jpg")} alt="" />
+          </div>
         </div>
         <p className="banner-name" aria-label={NAME}>
           {/* Letters grouped per word, so a line never breaks inside a word */}
@@ -69,9 +76,14 @@ export default function HeroBanner() {
             </>
           )}
         </p>
-        <p className="banner-note">We will announce the shortlisted startups by the end of November.</p>
+        <a className="banner-note" href="/results">
+          {results.published
+            ? <>The shortlisted startups are out. See the results <span aria-hidden="true">→</span></>
+            : <>We will announce the shortlisted startups on {results.announceDate.replace(/ /g, "\u00a0")}. <span className="banner-note-more">Results page <span aria-hidden="true">→</span></span></>}
+        </a>
         <div className="banner-actions">
-          <a className="btn" href="#partners">Our partners</a>
+          <a className="btn" href="#mentors">Meet the mentors <span aria-hidden="true">↓</span></a>
+          <a className="btn ghost" href="#partners">Our partners</a>
         </div>
       </div>
 

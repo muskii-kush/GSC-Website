@@ -159,3 +159,15 @@ html[data-theme="light"] .op-logo { box-shadow: 0 0 0 1px var(--line); }
 html[data-theme="light"] .op-label { color: #1b7a52; }
 html[data-theme="light"] .banner-note { color: #1b7a52; border-color: rgba(27, 122, 82, .35); background: rgba(27, 122, 82, .08); }
 html[data-theme="light"] .soon-badge { color: #1b7a52; border-color: rgba(27, 122, 82, .35); background: rgba(27, 122, 82, .08); }
+
+/* Mentors page */
+html[data-theme="light"] .mentors-page { --mp-accent: #1b7a52; --mp-card: rgba(255, 255, 255, .8); --mp-on-accent: #fff; }
+html[data-theme="light"] .mp-photo { background: rgba(20, 18, 28, .06); }
+html[data-theme="light"] .mp-dialog { background: #fff; }
+html[data-theme="light"] .mp-error { color: #b3261e; }
+/* Results page */
+html[data-theme="light"] .rs-card { background: rgba(255, 255, 255, .8); }
+html[data-theme="light"] .rs-next a, html[data-theme="light"] .rs-mail a, html[data-theme="light"] .rs-wait a, html[data-theme="light"] .rs-wait-date { color: #1b7a52; }
+html[data-theme="light"] .rs-wait-card { border-color: rgba(27, 122, 82, .35); background: rgba(27, 122, 82, .06); }
+html[data-theme="light"] .mm-card { background: rgba(255, 255, 255, .85); }
+html[data-theme="light"] .mm-company { color: #1b7a52; }

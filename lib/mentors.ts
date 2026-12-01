@@ -1,0 +1,166 @@
+/*
+ * ════════════════════════════════════════════════════════════════════════
+ *  GSC MENTORS: the public mentor profiles shown on /mentors.
+ * ════════════════════════════════════════════════════════════════════════
+ *
+ *  One entry per mentor, inside the `mentors` array below:
+ *
+ *    id       A short unique id: lowercase letters, numbers and dashes,
+ *             e.g. "asha-rao". The private allocation file uses this id to
+ *             link startups and booking links to the mentor.
+ *    name     Full name, e.g. "Asha Rao"
+ *    role     Job title, e.g. "Partner" ("" to leave out)
+ *    company  Company or organisation ("" to leave out)
+ *    bio      One line about the mentor, under ~140 characters ("" to leave out)
+ *    expertise  Short tags, e.g. ["Digital lending", "Product management"] ([] to leave out)
+ *    previously Earlier organisations, e.g. "Boston Consulting Group" ("" to leave out)
+ *    education  e.g. "IIM Calcutta; SRCC" ("" to leave out)
+ *    linkedin   Full LinkedIn profile URL ("" to leave out)
+ *    photo    Path to a square photo in /public, e.g. "/media/mentors/asha-rao.webp",
+ *             or "" to show a plain placeholder with their initials.
+ *    tracks   Any of: "Lending & Fintech", "Mobility & Road Safety",
+ *             "Supply Chain", "Sovereign AI".
+ *
+ *  Booking links and which startup gets which mentor are NOT kept here:
+ *  this repository is public. They go in the private allocation file,
+ *  see docs/MENTORS.md.
+ */
+
+export const TRACKS = ["Lending & Fintech", "Mobility & Road Safety", "Supply Chain", "Sovereign AI"] as const;
+export type Track = (typeof TRACKS)[number];
+
+export type Mentor = {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  bio: string;
+  expertise: string[];
+  previously: string;
+  education: string;
+  linkedin: string;
+  photo: string;
+  tracks: Track[];
+};
+
+export const mentors: Mentor[] = [
+  // ── Lending & Fintech ──
+  {
+    id: "monica-jasuja", name: "Monica Jasuja", role: "Chief Expansion and Innovation Officer", company: "Emerging Payments Association Asia (EPAA)",
+    bio: "24 years building payment rails at PayPal, Mastercard and GoTo Financial; now advancing cross-border payments policy and innovation.",
+    expertise: ["Digital payments", "Fintech", "Payment infrastructure", "Policy", "Strategic partnerships"],
+    previously: "PayPal, Mastercard, GoTo Financial, Comviva, Twid", education: "University of Illinois Urbana-Champaign; Lady Shri Ram College",
+    linkedin: "https://www.linkedin.com/in/jasuja/", photo: "/media/mentors/monica-jasuja.webp", tracks: ["Lending & Fintech"],
+  },
+  {
+    id: "ashish-agarwal", name: "Ashish Agarwal", role: "Senior Vice President II and Head, New Economy Business", company: "HDFC Bank",
+    bio: "26+ years in banking; leads HDFC Bank’s gig banking, startups and cross-border business.",
+    expertise: ["Startup and gig banking", "Investment banking", "Capital markets", "Loan syndication", "Cross-border banking"],
+    previously: "ICICI Bank", education: "University of Pune (MBA Finance); Delhi University; SPJIMR; IIM Ahmedabad",
+    linkedin: "https://www.linkedin.com/in/ashish-agarwal-70295613/", photo: "/media/mentors/ashish-agarwal.webp", tracks: ["Lending & Fintech"],
+  },
+  {
+    id: "ramakrishna", name: "Ramakrishna D", role: "Builder, Risk & Data Science", company: "Cars24",
+    bio: "17+ years in credit risk and data science, building underwriting models and risk strategies across lending.",
+    expertise: ["Credit risk", "Machine learning", "Predictive modelling", "Digital lending", "Underwriting"],
+    previously: "BCG, Airtel Digital, Bajaj Finserv, eBay, Standard Chartered Bank", education: "Andhra University (M.Sc. Statistics); Nova College",
+    linkedin: "https://www.linkedin.com/in/ramakrishna-d-888a2317/", photo: "/media/mentors/ramakrishna.webp", tracks: ["Lending & Fintech"],
+  },
+  {
+    id: "divanshu-saxena", name: "Divanshu Saxena", role: "Builder", company: "Cars24 Lending",
+    bio: "Leads Cars24’s AI-driven lending platform for vehicle commerce, with 9+ years across digital lending, banking and consulting.",
+    expertise: ["AI-driven lending", "Digital banking", "Business transformation"],
+    previously: "Boston Consulting Group (BCG)", education: "IIM Calcutta; SRCC",
+    linkedin: "https://www.linkedin.com/in/divanshusaxena/", photo: "/media/mentors/divanshu-saxena.webp", tracks: ["Lending & Fintech"],
+  },
+  {
+    id: "nehal-siroya", name: "Nehal Siroya", role: "Builder", company: "Loans24 by Cars24",
+    bio: "Leads product and partnerships at Loans24, bringing AI into credit decisions, customer journeys and collections.",
+    expertise: ["Digital lending", "Product management", "Strategic partnerships"],
+    previously: "Accenture Strategy; UnitedHealth Group", education: "IIT Kharagpur; IIM Calcutta",
+    linkedin: "https://www.linkedin.com/in/nehal-siroya/", photo: "/media/mentors/nehal-siroya.webp", tracks: ["Lending & Fintech"],
+  },
+
+  // ── Supply Chain ──
+  {
+    id: "ravikiran-avvaru", name: "Dr. RaviKiran S. Avvaru", role: "Chief Digital & Data Officer (CDDO)", company: "Sundaram Clayton Limited",
+    bio: "25+ years leading manufacturing digital transformation; drives Industry 4.0 with Private 5G, robotics, digital twins and AI.",
+    expertise: ["Digital transformation", "Industrial AI", "IT-OT convergence", "Cybersecurity"],
+    previously: "Apollo Tyres, Toyota Kirloskar Motor, ABB", education: "Andhra University; ISBM; IIM Bangalore and IIT Madras (executive programmes)",
+    linkedin: "https://www.linkedin.com/in/ravikiran-s-avvaru-phd-00619617/", photo: "/media/mentors/ravikiran-avvaru.webp", tracks: ["Supply Chain"],
+  },
+  {
+    id: "harsh-vardhan", name: "Harsh Vardhan", role: "Global Head of Digital Innovation", company: "Apollo Tyres Ltd.",
+    bio: "Two decades in digital transformation; leads AI-first Industry 4.0/5.0 strategy at Apollo Tyres.",
+    expertise: ["Digital transformation", "Enterprise AI", "Industry 4.0/5.0", "Manufacturing innovation", "Emerging technologies"],
+    previously: "", education: "ESGCI, France (DBA, pursuing); ISB Hyderabad; IIIT Bangalore; NIT",
+    linkedin: "https://www.linkedin.com/in/harshvardhan-ai/", photo: "/media/mentors/harsh-vardhan.webp", tracks: ["Supply Chain"],
+  },
+  {
+    id: "rajat-sharma", name: "Rajat Sharma", role: "Builder, Expansion and Operations", company: "Cars24",
+    bio: "Drives Cars24’s expansion into new regions and runs store, logistics and RTO operations; former Head of Logistics at Bira 91.",
+    expertise: ["Retail expansion", "Supply chain", "Logistics", "Operations"],
+    previously: "Bira 91, Hindustan Petroleum Corporation Limited (HPCL)", education: "Indian School of Business; Delhi Technological University",
+    linkedin: "https://www.linkedin.com/in/rajat-sharma-6a4828aa/", photo: "/media/mentors/rajat-sharma.webp", tracks: ["Supply Chain"],
+  },
+
+  // ── Mobility & Road Safety ──
+  {
+    id: "piyush-narula", name: "Piyush Narula", role: "Builder", company: "Cars24",
+    bio: "10+ years in automotive sales, product and distribution; builds and scales businesses from zero to one.",
+    expertise: ["Brand management", "Channel sales", "Retail and distribution", "0-to-1 scaling", "P&L management"],
+    previously: "CEAT Limited", education: "IMI Delhi (MBA Marketing); Kirori Mal College, Delhi University",
+    linkedin: "https://www.linkedin.com/in/piyush-narula-553573b8/", photo: "/media/mentors/piyush-narula.webp", tracks: ["Mobility & Road Safety"],
+  },
+  {
+    id: "saransh", name: "Saransh Shukla", role: "Builder, Retail Business", company: "Cars24",
+    bio: "Building Cars24’s retail business since 2021; former UNESCO Youth Peace Ambassador.",
+    expertise: ["Retail business", "Business development", "Marketing", "Programme management", "Leadership"],
+    previously: "OYO, Chizel, Cogniz-EDU", education: "IIT (BHU) Varanasi",
+    linkedin: "https://www.linkedin.com/in/saransh-shukla1351/", photo: "/media/mentors/saransh.webp", tracks: ["Mobility & Road Safety"],
+  },
+  {
+    id: "prachi", name: "Prachi Sharma", role: "Builder, Brand & Marketing", company: "Cars24",
+    bio: "Nearly 9 years in brand strategy, PR and communications; builds consumer trust in the used-car category.",
+    expertise: ["Brand building", "Brand strategy", "Marketing", "Public relations", "Creative communications"],
+    previously: "apna, Adfactors PR", education: "MICA; NDIM; Delhi University",
+    linkedin: "https://www.linkedin.com/in/prachisharmaindia/", photo: "/media/mentors/prachi.webp", tracks: ["Mobility & Road Safety"],
+  },
+  {
+    id: "gajendra-jangid", name: "Gajendra Jangid", role: "Co-founder", company: "Cars24",
+    bio: "Co-founded Cars24 in 2015 and champions road safety with Crashfree India.",
+    expertise: ["Entrepreneurship", "Brand building", "Automotive commerce", "Operations", "Road safety"],
+    previously: "Schlumberger", education: "IIT Bombay",
+    linkedin: "https://www.linkedin.com/in/gajendra-jangid-665b3040/", photo: "/media/mentors/gajendra-jangid.webp", tracks: ["Mobility & Road Safety"],
+  },
+  {
+    id: "akhtar", name: "Akhtar Hussain", role: "Mission Lead", company: "Crashfree India",
+    bio: "Leads Crashfree India, the Cars24-backed non-profit building data-driven infrastructure for safer roads.",
+    expertise: ["Road safety", "Energy transition", "ESG", "Regulatory strategy", "Business consulting"],
+    previously: "Bain & Company, Deloitte Consulting, Netscribes", education: "IIT Delhi",
+    linkedin: "https://www.linkedin.com/in/akhtaarrr/", photo: "/media/mentors/akhtar.webp", tracks: ["Mobility & Road Safety"],
+  },
+
+  // ── Sovereign AI ──
+  {
+    id: "jayesh", name: "Jayesh Gupta", role: "Builder, AI, Labs & Innovation", company: "Cars24 · Deployment Inc (Co-founder & CEO)",
+    bio: "Leads Cars24 Labs, the AI research, incubation and investment arm; has built AI teams from scratch at three companies.",
+    expertise: ["Generative AI", "Large language models", "Computer vision", "MLOps", "AI product development"],
+    previously: "Tripadvisor, Zomato, Macquarie Group, EY, SCUPO (founder, acquired)", education: "Queen Mary University of London (MS AI); Maharaja Agrasen Institute of Technology",
+    linkedin: "https://www.linkedin.com/in/guptajayesh3/", photo: "/media/mentors/jayesh.webp", tracks: ["Sovereign AI"],
+  },
+  {
+    id: "himanshu", name: "Himanshu Rathore", role: "Builder, AI & Engineering", company: "Cars24",
+    bio: "10+ years in software and technology leadership; rose from Software Engineer to AVP Engineering at Zomato.",
+    expertise: ["Artificial intelligence", "Engineering leadership", "Software development", "Data infrastructure", "Entrepreneurship"],
+    previously: "Zomato, The Economic Times, Cleartrip, IBS Private Limited", education: "Rajiv Gandhi Technical University, Bhopal",
+    linkedin: "https://www.linkedin.com/in/rathorehimanshu/", photo: "/media/mentors/himanshu.webp", tracks: ["Sovereign AI"],
+  },
+  {
+    id: "sehaj-virk", name: "Sehaj Virk", role: "Head of Strategy & GTM, Model APIs", company: "Sarvam AI",
+    bio: "Leads strategy and go-to-market for Sarvam AI’s model APIs, with a background in data science at AB InBev.",
+    expertise: ["Go-to-market strategy", "Strategic insights", "Data science", "Marketing analytics"],
+    previously: "AB InBev", education: "IIT Delhi",
+    linkedin: "https://www.linkedin.com/in/sehaj-virk-860375187/", photo: "/media/mentors/sehaj-virk.webp", tracks: ["Sovereign AI"],
+  },
+];

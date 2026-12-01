@@ -449,16 +449,18 @@ export const ourPartners: {
       label: "Industry partners",
       items: [
         { name: "Startup Policy Forum", logo: "/media/spf.webp", logoClass: "op-spf", url: "https://www.indiaspf.org", text: "An industry body of Indian startups that works with policymakers to shape a better environment for founders." },
-        { name: "Delhivery", logo: "/media/delhivery.webp", logoClass: "op-delhivery", url: "https://www.delhivery.com", text: "India’s largest fully integrated logistics company, moving parcels and freight across the country for businesses of every size." },
         { name: "ElevenLabs", logo: "/media/elevenlabs.webp", logoClass: "op-elevenlabs", url: "https://elevenlabs.io", text: "An AI audio research and deployment company whose voice models power speech, dubbing and voice agents in many languages." },
+        { name: "Sarvam AI", logo: "/media/sarvam.webp", logoClass: "op-sarvam", url: "https://www.sarvam.ai", text: "A Bengaluru AI company building full-stack generative AI for India, including models for Indian languages." },
+        { name: "HDFC Bank", logo: "/media/hdfc.webp", logoClass: "op-hdfc", url: "https://www.hdfcbank.com", text: "India’s largest private sector bank, serving retail, business and corporate customers across the country." },
       ],
     },
     {
       label: "Incubation partners",
       items: [
         { name: "SINE IIT Bombay", logo: "/media/sine-iitb.webp", logoClass: "op-sine", url: "https://www.sineiitb.org", text: "The Society for Innovation and Entrepreneurship, IIT Bombay’s technology business incubator for deep-tech startups." },
-        { name: "ARAI-AMTIF", logo: "/media/arai-amtif.webp", logoClass: "op-arai", url: "https://www.araiindia.com", text: "The Automotive Research Association of India’s incubator for mobility startups, giving founders access to ARAI’s testing and engineering expertise." },
+        { name: "ARAI-AMTIF", logo: "/media/arai-amtif.webp", logoClass: "op-arai", url: "https://amtifarai.org", text: "The Automotive Research Association of India’s incubator for mobility startups, giving founders access to ARAI’s testing and engineering expertise." },
         { name: "AIC-RNTU", logo: "/media/aic-rntu.webp", logoClass: "op-aic", url: "https://aicrntu.com", text: "Atal Incubation Centre at Rabindranath Tagore University, supported by the Atal Innovation Mission, NITI Aayog." },
+        { name: "IIMA Ventures", logo: "/media/iima.webp", logoClass: "op-iima", url: "https://www.iimaventures.com", text: "The incubator and venture platform of IIM Ahmedabad, backing early-stage startups across India." },
       ],
     },
   ],

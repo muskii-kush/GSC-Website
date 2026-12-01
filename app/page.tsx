@@ -2,6 +2,7 @@ import FloatingDock from "@/components/FloatingDock";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import Nav from "@/components/Nav";
+import MentorMarquee from "@/components/MentorMarquee";
 import Reveal from "@/components/Reveal";
 import HeroBanner from "@/components/HeroBanner";
 import Aurora from "@/components/Aurora";
@@ -143,6 +144,9 @@ export default function Page() {
             </div>
           </section>
 
+          {/* Mentors, drifting past in a loop */}
+          <MentorMarquee />
+
           {/* 9. Questions. */}
           <section className="s-faq" id="faq">
             <div className="faq-head">
@@ -181,10 +185,12 @@ export default function Page() {
               <img src={asset("/media/arai-amtif.webp")} alt="ARAI-AMTIF" className="fl-arai" />
               <span className="fl-div" aria-hidden="true" />
               <img src={asset("/media/aic-rntu.webp")} alt="AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University" className="fl-aic" />
+              <span className="fl-div" aria-hidden="true" />
+              <img src={asset("/media/iima.webp")} alt="IIMA Ventures" className="fl-iima" />
             </div>
           </section>
           <footer className="footer site-foot">
-            <div className="foot-logos" aria-label="DPIIT Startup India, MeitY Startup Hub, Cars24, Startup Policy Forum, Delhivery and ElevenLabs">
+            <div className="foot-logos" aria-label="DPIIT Startup India, MeitY Startup Hub, Cars24, Startup Policy Forum, ElevenLabs, Sarvam AI and HDFC Bank">
               <img src={asset("/media/dpiit.webp")} alt="DPIIT Startup India" className="fl-dpiit" />
               <span className="fl-div" aria-hidden="true" />
               <img src={asset("/media/meity.svg")} alt="MeitY Startup Hub" className="fl-meity" />
@@ -193,9 +199,11 @@ export default function Page() {
               <span className="fl-div" aria-hidden="true" />
               <img src={asset("/media/spf.webp")} alt="Startup Policy Forum" className="fl-spf" />
               <span className="fl-div" aria-hidden="true" />
-              <img src={asset("/media/delhivery.webp")} alt="Delhivery" className="fl-delhivery" />
-              <span className="fl-div" aria-hidden="true" />
               <img src={asset("/media/elevenlabs.webp")} alt="ElevenLabs" className="fl-elevenlabs" />
+              <span className="fl-div" aria-hidden="true" />
+              <img src={asset("/media/sarvam.webp")} alt="Sarvam AI" className="fl-sarvam" />
+              <span className="fl-div" aria-hidden="true" />
+              <img src={asset("/media/hdfc.webp")} alt="HDFC Bank" className="fl-hdfc" />
             </div>
             <span className="foot-copy">© 2026 Grand Startup Challenge</span>
             <a className="foot-top" href="#top">Back to top ↑</a>
