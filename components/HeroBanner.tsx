@@ -78,8 +78,8 @@ export default function HeroBanner() {
         </p>
         <a className="banner-note" href="/results">
           {results.published
-            ? <>The shortlisted startups are out. See the results <span aria-hidden="true">→</span></>
-            : <>We will announce the shortlisted startups on {results.announceDate.replace(/ /g, "\u00a0")}. <span className="banner-note-more">Results page <span aria-hidden="true">→</span></span></>}
+            ? <>Our 20 finalists are out. See the results <span aria-hidden="true">→</span></>
+            : <>We will announce the finalists on {results.announceDate.replace(/ /g, "\u00a0")}. <span className="banner-note-more">Results page <span aria-hidden="true">→</span></span></>}
         </a>
         <div className="banner-actions">
           <a className="btn" href="#mentors">Meet the mentors <span aria-hidden="true">↓</span></a>

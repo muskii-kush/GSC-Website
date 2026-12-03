@@ -1,6 +1,6 @@
 /*
  * ════════════════════════════════════════════════════════════════════════
- *  GSC RESULTS: the shortlisted startups shown on /results.
+ *  GSC RESULTS: the finalists shown on /results.
  * ════════════════════════════════════════════════════════════════════════
  *
  *  While `published` is false, /results shows "Results will be announced on
@@ -28,9 +28,32 @@ export const results: {
   announceDate: string;
   startups: ShortlistedStartup[];
 } = {
-  published: false,
-  announceDate: "2 December 2026",
+  published: true,
+  announceDate: "3 December 2026",
   startups: [
-    // { name: "Startup name", track: "Lending & Fintech", line: "What they are building.", city: "Bengaluru", logo: "" },
+    // Lending & Fintech
+    { name: "Timble Technologies Private Limited", track: "Lending & Fintech", line: "", city: "", logo: "/media/startups/timble.webp" },
+    { name: "Voxot Solutions Pvt Ltd", track: "Lending & Fintech", line: "", city: "", logo: "/media/startups/voxot.webp" },
+    { name: "Fexo GenAI Technologies Private Limited", track: "Lending & Fintech", line: "", city: "", logo: "/media/startups/fexo.webp" },
+    { name: "TestAIng Solutions Pvt ltd", track: "Lending & Fintech", line: "", city: "", logo: "/media/startups/testaing.webp" },
+    { name: "Pinnacle Technologies And Media Solutions Private Limited", track: "Lending & Fintech", line: "", city: "", logo: "/media/startups/pinnacle.webp" },
+    // Mobility & Road Safety
+    { name: "Blacksmith Electric two Wheelers Private Limited", track: "Mobility & Road Safety", line: "", city: "", logo: "/media/startups/blacksmith.webp" },
+    { name: "Adhyava Research & Technologies Pvt. Ltd", track: "Mobility & Road Safety", line: "", city: "", logo: "/media/startups/adhyava.webp" },
+    { name: "Covert Eye Technologies Private Limited", track: "Mobility & Road Safety", line: "", city: "", logo: "/media/startups/covert-eye.webp" },
+    { name: "Goparkk Technology Private Limited", track: "Mobility & Road Safety", line: "", city: "", logo: "/media/startups/goparkk.webp" },
+    { name: "Zeex AI Pvt. Ltd", track: "Mobility & Road Safety", line: "", city: "", logo: "/media/startups/zeex.webp" },
+    // Logistics & Supply Chain
+    { name: "Fruvetech Pvt Ltd", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/fruvetech.webp" },
+    { name: "Yotuh Energy Pvt. Ltd.", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/yotuh.webp" },
+    { name: "LW3 Private Limited", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/lw3.webp" },
+    { name: "3R ZeroWaste Pvt Ltd", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/3r-zerowaste.webp" },
+    { name: "LoadMee Logistics Private Limited", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/loadmee.webp" },
+    // Sovereign AI
+    { name: "Bigbuddy Technology Solutions Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "" },
+    { name: "Oculosense Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/oculosense.webp" },
+    { name: "One Oath Educational Research and Technologies Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "" },
+    { name: "Docketrun Tech Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/docketrun.webp" },
+    { name: "Kuvaka Tech Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/kuvaka.webp" },
   ],
 };

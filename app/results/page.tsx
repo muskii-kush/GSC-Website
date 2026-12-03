@@ -8,7 +8,7 @@ import { results } from "@/lib/results";
 
 export const metadata: Metadata = {
   title: "Results · Grand Startup Challenge 2027",
-  description: "The startups shortlisted for the Grand Startup Challenge build month and finale.",
+  description: "The 20 finalists of the Grand Startup Challenge 2027, by track.",
 };
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -21,11 +21,11 @@ export default function Results() {
       <main className="more-page results-page">
         <header className="rs-hero">
           <p className="label accent">Results</p>
-          <h1 className="h-center">{live ? "The shortlisted startups" : "Results are coming"}</h1>
+          <h1 className="h-center">{live ? "Our finalists" : "Results are coming"}</h1>
           <p className="soft center">
             {live
-              ? "Congratulations to the startups moving on to the December build month, with a GSC mentor each, and the finale in New Delhi in January 2027."
-              : <>We will announce the shortlisted startups here on <strong>{results.announceDate}</strong>. Thank you to every founder who applied.</>}
+              ? "Congratulations to the 20 startups moving on to the December build month, with a GSC mentor each, and the finale in New Delhi in January 2027. Thank you to every founder who applied."
+              : <>We will announce the finalists here on <strong>{results.announceDate}</strong>. Thank you to every founder who applied.</>}
           </p>
         </header>
 
@@ -57,10 +57,10 @@ export default function Results() {
             <section className="rs-next" aria-labelledby="rs-next-title">
               <h2 id="rs-next-title" className="rs-track-title">What happens next</h2>
               <ol>
-                <li><strong>December: build month.</strong> Each shortlisted startup is paired with a mentor. <a href="/mentors">See the mentors</a>.</li>
+                <li><strong>December: build month.</strong> Each finalist is paired with a mentor. <a href="/mentors">See the mentors</a>.</li>
                 <li><strong>January 2027: finale.</strong> The startups present in New Delhi.</li>
               </ol>
-              <p className="rs-mail">Shortlisted and have a question? Write to <a href={gmailLink()} target="_blank" rel="noopener noreferrer">{CONTACT}</a>.</p>
+              <p className="rs-mail">A finalist with a question? Write to <a href={gmailLink()} target="_blank" rel="noopener noreferrer">{CONTACT}</a>.</p>
             </section>
           </>
         ) : null}

@@ -171,3 +171,5 @@ html[data-theme="light"] .rs-next a, html[data-theme="light"] .rs-mail a, html[d
 html[data-theme="light"] .rs-wait-card { border-color: rgba(27, 122, 82, .35); background: rgba(27, 122, 82, .06); }
 html[data-theme="light"] .mm-card { background: rgba(255, 255, 255, .85); }
 html[data-theme="light"] .mm-company { color: #1b7a52; }
+html[data-theme="light"] .rs-logo { box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="light"] .rs-logo.rs-logo-empty { background: rgba(29, 26, 51, .06) !important; }
