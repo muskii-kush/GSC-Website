@@ -2694,3 +2694,11 @@ dl.mp-meta dd { margin: 6px 0 0; }
 .s-mentors { scroll-margin-top: 70px; }
 .mp-li { display: inline-flex; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--ink-70); text-decoration: underline; text-underline-offset: 3px; }
 .mp-li:hover { color: var(--mp-accent); }
+
+/* ══ Sarvam wordmark logo, and company names in their own case (2026-12-03) ══ */
+.lbm-sarvam { height: 22px !important; }
+.fl-sarvam { height: 15px !important; }
+.op-sarvam { height: 30px !important; }
+@media (max-width: 760px) { .lbm-sarvam { height: 16px !important; } }
+/* "Cars24", "Loans24": shown as written, never forced to capitals. */
+.mp-company, .mm-company { text-transform: none !important; letter-spacing: .02em !important; font-size: 13px !important; }

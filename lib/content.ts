@@ -460,7 +460,6 @@ export const ourPartners: {
         { name: "SINE IIT Bombay", logo: "/media/sine-iitb.webp", logoClass: "op-sine", url: "https://www.sineiitb.org", text: "The Society for Innovation and Entrepreneurship, IIT Bombay’s technology business incubator for deep-tech startups." },
         { name: "ARAI-AMTIF", logo: "/media/arai-amtif.webp", logoClass: "op-arai", url: "https://amtifarai.org", text: "The Automotive Research Association of India’s incubator for mobility startups, giving founders access to ARAI’s testing and engineering expertise." },
         { name: "AIC-RNTU", logo: "/media/aic-rntu.webp", logoClass: "op-aic", url: "https://aicrntu.com", text: "Atal Incubation Centre at Rabindranath Tagore University, supported by the Atal Innovation Mission, NITI Aayog." },
-        { name: "IIMA Ventures", logo: "/media/iima.webp", logoClass: "op-iima", url: "https://www.iimaventures.com", text: "The incubator and venture platform of IIM Ahmedabad, backing early-stage startups across India." },
       ],
     },
   ],

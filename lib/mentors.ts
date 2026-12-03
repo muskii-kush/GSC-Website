@@ -43,7 +43,7 @@ export type Mentor = {
   tracks: Track[];
 };
 
-export const mentors: Mentor[] = [
+const MENTOR_LIST: Mentor[] = [
   // ── Lending & Fintech ──
   {
     id: "monica-jasuja", name: "Monica Jasuja", role: "Chief Expansion and Innovation Officer", company: "Emerging Payments Association Asia (EPAA)",
@@ -164,3 +164,8 @@ export const mentors: Mentor[] = [
     linkedin: "https://www.linkedin.com/in/sehaj-virk-860375187/", photo: "/media/mentors/sehaj-virk.webp", tracks: ["Sovereign AI"],
   },
 ];
+
+/** Shown A to Z by first name ("Dr." is ignored), whatever order the list above is in. */
+const sortKey = (name: string) => name.replace(/^\s*dr\.?\s+/i, "").toLowerCase();
+export const mentors: Mentor[] = [...MENTOR_LIST].sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
+

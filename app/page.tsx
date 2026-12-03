@@ -185,8 +185,6 @@ export default function Page() {
               <img src={asset("/media/arai-amtif.webp")} alt="ARAI-AMTIF" className="fl-arai" />
               <span className="fl-div" aria-hidden="true" />
               <img src={asset("/media/aic-rntu.webp")} alt="AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University" className="fl-aic" />
-              <span className="fl-div" aria-hidden="true" />
-              <img src={asset("/media/iima.webp")} alt="IIMA Ventures" className="fl-iima" />
             </div>
           </section>
           <footer className="footer site-foot">

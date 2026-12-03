@@ -19,7 +19,6 @@ const RIBBON = [
     { src: "/media/sine-iitb.webp", alt: "SINE IIT Bombay", cls: "lbm-sine" },
     { src: "/media/arai-amtif.webp", alt: "ARAI-AMTIF", cls: "lbm-arai" },
     { src: "/media/aic-rntu.webp", alt: "AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University", cls: "lbm-aic" },
-    { src: "/media/iima.webp", alt: "IIMA Ventures", cls: "lbm-iima" },
   ] },
 ];
 
