@@ -1,21 +1,22 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { asset } from "@/lib/asset";
 import { CONTACT } from "@/lib/content";
 import { TRACKS, mentors, type Mentor, type Track } from "@/lib/mentors";
 import MentorLogin from "@/components/MentorLogin";
 
 const ALL = "All tracks";
-/** Booking is paused: every card shows "Booking coming soon". Set to true to bring back sign-in and booking. */
-const BOOKING_OPEN = false;
+/** Where a signed-in founder sees their own mentor. */
+export const YOUR_MENTOR = asset("/mentors/your-mentor/");
+/** Booking is open: one "Book a slot" button above the mentors signs the founder in and shows their own mentor's booking link.
+ *  Mentor cards carry no button. Set to false to pause it (the one button reads "Booking coming soon"). */
+const BOOKING_OPEN = true;
 const Soon_Button = () => <button type="button" className="btn btn-sm mp-book mp-soon" disabled>Booking coming soon</button>;
-type Me = { startup: { name: string; reference: string }; mentor: { id: string; bookingUrl: string } };
-
-/** Local preview only: `next dev` has no server functions, so after a real OTP the page
- *  shows the first mentor with the demo calendar. Never used on the live site. */
-const DEV_DEMO: Me = {
-  startup: { name: "Demo startup (local preview)", reference: "GSC27-00000000" },
-  mentor: { id: mentors[0]?.id ?? "", bookingUrl: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3xBnYK7HPnSif-lS-Ek57KKagYpulId-xpvor5KXdg1Wn0kL5r7N5prGCHhVs8PtqplkNnrRIx" },
+export type Session = { start: string; end: string; meet: string };
+export type Me = {
+  startup: { name: string; reference: string };
+  mentor: { id: string; bookingUrl: string; bookingState?: "open" | "full" | "closed" | "scheduled" } | null;
+  sessions?: Session[]; maxSessions?: number;
 };
 
 const bookable = (url: string) => /^https:\/\/\S+$/.test(url.trim());
@@ -24,12 +25,13 @@ const initials = (name: string) => name.replace(/\(.*?\)/g, " ").replace(/^\s*dr
   .split(/\s+/).map((w) => w.replace(/[^\p{L}]/gu, "")).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 
 /** Asks the server for this founder's mentor. Returns the result or a message to show. */
-async function fetchMe(afterSignIn: boolean): Promise<Me | string | null> {
+export async function fetchMe(afterSignIn: boolean): Promise<Me | string | null> {
   let res: Response | null = null;
   try { res = await fetch("/api/mentor", { credentials: "same-origin", cache: "no-store" }); } catch { /* handled below */ }
   const out = await res?.json().catch(() => null);
-  if (out?.ok) return { startup: out.startup, mentor: out.mentor };
-  if (process.env.NODE_ENV !== "production" && (!res || res.status === 404 || res.status >= 500) && !out?.code) return afterSignIn ? DEV_DEMO : null;
+  if (out?.ok) return { startup: out.startup, mentor: out.mentor, sessions: out.sessions ?? [], maxSessions: out.maxSessions ?? 0 };
+  // Local preview (`next dev`) has no server functions, so nobody can be matched to a mentor there.
+  if (process.env.NODE_ENV !== "production" && (!res || res.status === 404 || res.status >= 500) && !out?.code) return afterSignIn ? "Local preview: mentor matching only works on the live site, where only the allocated finalists can sign in." : null;
   if (!afterSignIn || out?.code === "signed-out") return afterSignIn ? "Your sign-in did not stick. Please try again." : null;
   return out?.message || `We could not load your mentor. Please write to ${CONTACT}.`;
 }
@@ -44,7 +46,7 @@ const Soon = ({ children }: { children: React.ReactNode }) => <span className="m
 
 /** Everything about a mentor except the booking button: the same template on every card,
  *  with a "coming soon" placeholder wherever a detail is not in lib/mentors.ts yet. */
-function Profile({ m }: { m: Mentor }) {
+export function Profile({ m }: { m: Mentor }) {
   return (
     <>
       <div className="mp-head">
@@ -71,7 +73,7 @@ function Profile({ m }: { m: Mentor }) {
   );
 }
 
-function BookLink({ m, url }: { m: Mentor; url: string }) {
+export function BookLink({ m, url }: { m: Mentor; url: string }) {
   return BOOKING_OPEN && bookable(url) ? (
     <a className="btn btn-sm mp-book" href={url.trim()} target="_blank" rel="noopener noreferrer"
        aria-label={`Book a slot with ${m.name} (opens Google Calendar in a new tab)`}>
@@ -86,47 +88,32 @@ export default function MentorDirectory() {
   const [track, setTrack] = useState<Track | typeof ALL>(ALL);
   const [me, setMe] = useState<Me | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => { fetchMe(false).then((r) => { if (r && typeof r === "object") setMe(r); }); }, []);
 
-  const myMentor = me ? mentors.find((m) => m.id === me.mentor.id) : undefined;
   const shown = useMemo(() => mentors.filter((m) => track === ALL || m.tracks.includes(track)), [track]);
 
-  const toPanel = () => window.setTimeout(() => panel.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
-
+  /** After the code is verified, the founder's mentor opens on its own page. */
   const onSignedIn = useCallback(async () => {
     const r = await fetchMe(true);
     if (typeof r === "string") return r;
     if (!r) return "We could not load your mentor. Please try again.";
-    setMe(r); setLoginOpen(false); toPanel();
+    window.location.assign(YOUR_MENTOR);
     return "";
   }, []);
 
-  const signOut = async () => {
-    try { await fetch("/api/auth/logout", { method: "POST" }); } catch { /* the cookie also expires on its own */ }
-    setMe(null);
-  };
-
   return (
     <section className="mp-directory" aria-labelledby="mp-dir-title">
-      {me && (
-        <div ref={panel} className="mp-mine" aria-live="polite">
-          <div className="mp-mine-head">
-            <p className="label accent">Your mentor</p>
-            <p className="mp-mine-startup">{me.startup.name || "Your startup"} <span>· {me.startup.reference}</span></p>
-            <button type="button" className="mp-signout" onClick={signOut}>Sign out</button>
-          </div>
-          {myMentor ? (
-            <div className="mp-mine-body">
-              <div className="mp-mine-profile"><Profile m={myMentor} /></div>
-              <BookLink m={myMentor} url={me.mentor.bookingUrl} />
-            </div>
-          ) : (
-            <p className="mp-bio">Your mentor will appear here soon. Questions? Write to {CONTACT}.</p>
-          )}
+      <div className="mp-mine mp-signin">
+        <div className="mp-signin-text">
+          <p className="label accent">Shortlisted startups</p>
+          <p className="mp-mine-startup">See your mentor and your sessions</p>
+          <p className="mp-bio">{me ? "You are signed in. Open your mentor’s page for your session times and Meet link." : "Sign in with the mobile number you applied with. We show the mentor paired with your startup."}</p>
         </div>
-      )}
+        {!BOOKING_OPEN ? <Soon_Button />
+          : me ? <a className="btn btn-sm mp-book" href={YOUR_MENTOR}>See your mentor</a>
+          : <button type="button" className="btn btn-sm mp-book" onClick={() => setLoginOpen(true)}>Sign in</button>}
+      </div>
 
       <h2 id="mp-dir-title" className="mp-h2">Our mentors</h2>
       <div className="mp-filters">
@@ -146,20 +133,11 @@ export default function MentorDirectory() {
       {shown.length > 0 ? (
         <div className="mp-grid">
           {shown.map((m) => {
-            const mine = me?.mentor.id === m.id;
+            const mine = !!me?.mentor && me.mentor.id === m.id;
             return (
               <article className={`mp-card${mine ? " is-mine" : ""}`} key={m.id}>
                 {mine && <span className="mp-badge">Your mentor</span>}
                 <Profile m={m} />
-                {!BOOKING_OPEN ? (
-                  <Soon_Button />
-                ) : !me ? (
-                  <button type="button" className="btn btn-sm mp-book" onClick={() => setLoginOpen(true)}>Book a slot</button>
-                ) : mine ? (
-                  <BookLink m={m} url={me.mentor.bookingUrl} />
-                ) : (
-                  <button type="button" className="btn btn-sm ghost mp-book" onClick={toPanel}>See your mentor</button>
-                )}
               </article>
             );
           })}

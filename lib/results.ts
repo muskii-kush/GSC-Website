@@ -50,9 +50,9 @@ export const results: {
     { name: "3R ZeroWaste Pvt Ltd", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/3r-zerowaste.webp" },
     { name: "LoadMee Logistics Private Limited", track: "Logistics & Supply Chain", line: "", city: "", logo: "/media/startups/loadmee.webp" },
     // Sovereign AI
-    { name: "Bigbuddy Technology Solutions Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "" },
+    { name: "Bigbuddy Technology Solutions Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/bigbuddy.webp" },
     { name: "Oculosense Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/oculosense.webp" },
-    { name: "One Oath Educational Research and Technologies Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "" },
+    { name: "One Oath Educational Research and Technologies Pvt Ltd", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/one-oath.webp" },
     { name: "Docketrun Tech Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/docketrun.webp" },
     { name: "Kuvaka Tech Private Limited", track: "Sovereign AI", line: "", city: "", logo: "/media/startups/kuvaka.webp" },
   ],

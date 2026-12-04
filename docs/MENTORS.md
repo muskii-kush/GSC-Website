@@ -23,6 +23,8 @@ See `docs/mentor-allocations.example.json`.
   appointment-schedule link. Use `""` while a link is not ready; the founder sees
   "Booking opens soon".
 - `startups`: application number (`GSC27-XXXXXXXX`, from the admin export / Sheet) → mentor id.
+- `testers` (optional): team mobile numbers that may sign in to test, as mobile number → mentor id
+  (`""` shows "No mentor allocated"). They need no application. Never put real numbers in the repo.
 
 ## Uploading it
 
@@ -47,5 +49,24 @@ no redeploy is needed.
 
 ## Local preview
 
-`next dev` has no server functions. After a real OTP, the local page shows the first
-mentor with the demo calendar link so the flow can be checked. The live site never does this.
+`next dev` has no server functions, so sign-in cannot match anyone to a mentor there; the
+page says so after the OTP. Only the live site shows a mentor, and only to startups listed
+in the allocation file.
+
+## Fixed sessions (recurring Meet links)
+
+From 4 December 2026 the sessions are scheduled by the programme team as recurring Google Calendar
+meetings (mentor, startup and team invited, one Meet link per pair) instead of booking pages.
+Add them to the private allocation file under `meetings`:
+
+```json
+"meetings": {
+  "<mentor id>": {
+    "meet": "https://meet.google.com/abc-defg-hij",
+    "sessions": [{ "start": "2026-12-09T19:00:00+05:30", "end": "2026-12-09T19:45:00+05:30" }]
+  }
+}
+```
+
+A mentor with a `meetings` entry shows the startup its session times and the Meet link, and no
+booking link. The Apps Script sync in MENTOR-BOOKINGS.md is not needed for those mentors.

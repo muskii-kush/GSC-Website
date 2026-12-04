@@ -103,6 +103,20 @@ const MENTOR_LIST: Mentor[] = [
     previously: "Bira 91, Hindustan Petroleum Corporation Limited (HPCL)", education: "Indian School of Business; Delhi Technological University",
     linkedin: "https://www.linkedin.com/in/rajat-sharma-6a4828aa/", photo: "/media/mentors/rajat-sharma.webp", tracks: ["Logistics & Supply Chain"],
   },
+  {
+    id: "iv-rao", name: "IV Rao", role: "Distinguished Fellow", company: "The Energy and Resources Institute (TERI)",
+    bio: "Four decades in automotive engineering and research, including 36 years at Maruti Suzuki leading R&D, product development and production engineering.",
+    expertise: ["Automotive engineering", "Product development", "Research and development", "Production engineering", "Manufacturing"],
+    previously: "Maruti Suzuki India Limited", education: "IIT Kanpur (M.Tech.); Osmania University (B.Tech.)",
+    linkedin: "https://www.linkedin.com/in/iv-rao-7326a04/", photo: "/media/mentors/iv-rao.webp", tracks: ["Logistics & Supply Chain"],
+  },
+  {
+    id: "archit-somani", name: "Dr. Archit Somani", role: "Managing Director", company: "TraCoMo Automation and Camera System Pvt. Ltd.",
+    bio: "Builds AI-powered video analytics, smart camera and IoT systems for traffic management and public safety; mentors startups through Startup India and ARAI-AMTIF.",
+    expertise: ["Artificial intelligence", "Computer vision", "Industrial automation", "IoT and embedded systems", "Product development"],
+    previously: "Eurosteel; Institute for Fundamental Electrical Engineering and Electromagnetic Compatibility, Germany", education: "Otto von Guericke University Magdeburg (MS); Nagpur University (B.E.)",
+    linkedin: "https://www.linkedin.com/in/architsomani/", photo: "/media/mentors/archit-somani.webp", tracks: ["Logistics & Supply Chain"],
+  },
 
   // ── Mobility & Road Safety ──
   {
@@ -144,24 +158,38 @@ const MENTOR_LIST: Mentor[] = [
   // ── Sovereign AI ──
   {
     id: "jayesh", name: "Jayesh Gupta", role: "Builder, AI, Labs & Innovation", company: "Cars24 · Deployment Inc (Co-founder & CEO)",
-    bio: "Leads Cars24 Labs, the AI research, incubation and investment arm; has built AI teams from scratch at three companies.",
-    expertise: ["Generative AI", "Large language models", "Computer vision", "MLOps", "AI product development"],
+    bio: "Leads Cars24 Labs, the AI research, incubation and investment arm backed by a $20 million corpus; has built AI teams from scratch at three companies.",
+    expertise: ["Generative AI", "Large language models", "Computer vision", "Natural language processing", "MLOps", "AI product development"],
     previously: "Tripadvisor, Zomato, Macquarie Group, EY, SCUPO (founder, acquired)", education: "Queen Mary University of London (MS AI); Maharaja Agrasen Institute of Technology",
     linkedin: "https://www.linkedin.com/in/guptajayesh3/", photo: "/media/mentors/jayesh.webp", tracks: ["Sovereign AI"],
   },
   {
     id: "himanshu", name: "Himanshu Rathore", role: "Builder, AI & Engineering", company: "Cars24",
-    bio: "10+ years in software and technology leadership; rose from Software Engineer to AVP Engineering at Zomato.",
+    bio: "10+ years in software engineering and technology leadership; spent nine years at Zomato, rising from Software Engineer to AVP of Engineering.",
     expertise: ["Artificial intelligence", "Engineering leadership", "Software development", "Data infrastructure", "Entrepreneurship"],
     previously: "Zomato, The Economic Times, Cleartrip, IBS Private Limited", education: "Rajiv Gandhi Technical University, Bhopal",
     linkedin: "https://www.linkedin.com/in/rathorehimanshu/", photo: "/media/mentors/himanshu.webp", tracks: ["Sovereign AI"],
   },
   {
     id: "sehaj-virk", name: "Sehaj Virk", role: "Head of Strategy & GTM, Model APIs", company: "Sarvam AI",
-    bio: "Leads strategy and go-to-market for Sarvam AI’s model APIs, with a background in data science at AB InBev.",
-    expertise: ["Go-to-market strategy", "Strategic insights", "Data science", "Marketing analytics"],
+    bio: "Leads strategy and go-to-market for Sarvam AI’s model APIs; earlier worked in data science at AB InBev across strategy, insights and commercial resource allocation.",
+    expertise: ["Go-to-market strategy", "Strategic insights", "Data science", "Marketing analytics", "Commercial resource allocation"],
     previously: "AB InBev", education: "IIT Delhi",
     linkedin: "https://www.linkedin.com/in/sehaj-virk-860375187/", photo: "/media/mentors/sehaj-virk.webp", tracks: ["Sovereign AI"],
+  },
+  {
+    id: "sahil-gupta", name: "Sahil Gupta", role: "Assistant Vice President, Industry Solutions (Aviation)", company: "AIONOS",
+    bio: "16+ years across aviation technology, enterprise software and startup ecosystems; leads AI solution strategy for airlines and airports at AIONOS.",
+    expertise: ["Enterprise AI", "Aviation technology", "Corporate innovation", "Strategic partnerships", "Go-to-market strategy", "Startup ecosystems"],
+    previously: "GMR Group, Supervity, NASSCOM, InterGlobe Technologies, SAP Labs India", education: "University of Rajasthan",
+    linkedin: "https://www.linkedin.com/in/sahilgupta1988/", photo: "/media/mentors/sahil-gupta.webp", tracks: ["Sovereign AI"],
+  },
+  {
+    id: "ashok-vishnoi", name: "Ashok Kumar Vishnoi", role: "Senior Solution Architect, Agentic AI", company: "Sarvam AI",
+    bio: "13+ years in BFSI technology and AI solutions; designs and deploys enterprise AI for customer service, collections and operations.",
+    expertise: ["Agentic AI", "Enterprise AI adoption", "BFSI technology", "Solution consulting", "Digital transformation", "Data governance"],
+    previously: "WebEngage, BNY Mellon | Pershing, ReBIT, Virtusa, Infosys", education: "T. A. Pai Management Institute, Manipal; Bhavan’s Vivekananda College",
+    linkedin: "https://www.linkedin.com/in/ashokvishnoi/", photo: "/media/mentors/ashok-vishnoi.webp", tracks: ["Sovereign AI"],
   },
 ];
 

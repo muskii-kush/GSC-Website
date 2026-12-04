@@ -44,3 +44,24 @@ Subject line, e.g. `GSC mentor session · New booking · Divanshu Saxena × Asha
 - Changes are copied as **New booking**, **Rescheduled**, **Cancelled** or **Re-booked**.
 - Adding a mentor later: add a row to **Mentors** and have them share their calendar. No other change.
 - Gmail sending limits for a Workspace account are far above what 15 mentors need.
+
+---
+
+# Booked sessions on the website
+
+After sign-in, `/mentors/your-mentor` shows the startup its booked sessions ("2 of 3 booked",
+date, time, Meet link). The site also hides the booking link once three sessions are booked,
+and from 25 December 2026 (IST).
+
+- **Limits:** `MAX_SESSIONS` and `BOOKING_CLOSES` in `functions/_lib/mentors.js`. Each booking page
+  in Google Calendar should also end on 24 December (Scheduling window → Start and end dates),
+  because a founder who kept the link could otherwise still book there.
+- **Where the sessions come from:** `docs/apps-script/gsc_mentor_site_sync.gs`, installed on the
+  Google account that owns the booking pages. Every 10 minutes it sends the booked sessions to
+  `PUT /api/admin/bookings`, which stores them privately in R2 (`mentors/bookings.json`).
+- **Secret:** the script sends `Authorization: Bearer <secret>`. Set `MENTOR_SYNC_SECRET` in
+  Cloudflare Pages and the same value as the `GSC_SYNC_SECRET` script property
+  (the admin secret also works).
+- **Matching:** `bookingPages` in the allocation file maps each mentor id to the title of their
+  booking page. A session is shown to a startup when its event title starts with its mentor's
+  page title. Only the time and Meet link are returned; never who booked.

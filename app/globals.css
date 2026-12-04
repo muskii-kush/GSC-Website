@@ -2722,3 +2722,19 @@ dl.mp-meta dd { margin: 6px 0 0; }
   .rs-card h3 { font-size: 14.5px; overflow-wrap: anywhere; }
 }
 .rs-logo.rs-logo-empty { background: rgba(255, 255, 255, .08) !important; }
+
+/* Mentors: the one sign-in / booking box above the mentor cards. */
+.mp-signin { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 24px; }
+.mp-signin-text { display: grid; gap: 6px; }
+.mp-signin .mp-book { margin: 0; align-self: center; }
+@media (max-width: 700px) { .mp-signin { grid-template-columns: 1fr; } }
+
+/* Your mentor page: the list of booked sessions. */
+.mp-sessions { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.mp-session-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mp-session-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
+.mp-session-list li.is-past { opacity: .7; }
+.mp-session-n { font-family: var(--f-label); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-70); }
+.mp-session-list a { color: var(--mp-accent); text-underline-offset: 3px; }
+.mp-session-note { font-size: 13px; }
+@media (max-width: 700px) { .mp-session-list li { grid-template-columns: 1fr; } }
