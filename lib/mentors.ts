@@ -120,11 +120,11 @@ const MENTOR_LIST: Mentor[] = [
 
   // ── Mobility & Road Safety ──
   {
-    id: "piyush-narula", name: "Piyush Narula", role: "Builder", company: "Cars24",
-    bio: "10+ years in automotive sales, product and distribution; builds and scales businesses from zero to one.",
-    expertise: ["Brand management", "Channel sales", "Retail and distribution", "0-to-1 scaling", "P&L management"],
-    previously: "CEAT Limited", education: "IMI Delhi (MBA Marketing); Kirori Mal College, Delhi University",
-    linkedin: "https://www.linkedin.com/in/piyush-narula-553573b8/", photo: "/media/mentors/piyush-narula.webp", tracks: ["Mobility & Road Safety"],
+    id: "raghav-khanna", name: "Raghav Khanna", role: "Builder, Business Finance & Strategy", company: "Cars24",
+    bio: "Leads business finance for Cars24's used-car transactions and marketing, with P&L ownership across retail, franchise and dealer businesses.",
+    expertise: ["Business finance", "P&L management", "Strategic planning", "Cost management", "IPO readiness"],
+    previously: "Comviva, GirnarSoft, American Express", education: "IIM Ahmedabad (Strategic Management Programme); NMIMS (MBA Finance)",
+    linkedin: "https://www.linkedin.com/in/raghav-khanna-1037a3a7/", photo: "/media/mentors/raghav-khanna.webp", tracks: ["Mobility & Road Safety"],
   },
   {
     id: "saransh", name: "Saransh Shukla", role: "Builder, Retail Business", company: "Cars24",
