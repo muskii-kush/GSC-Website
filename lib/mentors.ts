@@ -157,11 +157,11 @@ const MENTOR_LIST: Mentor[] = [
 
   // ── Sovereign AI ──
   {
-    id: "jayesh", name: "Jayesh Gupta", role: "Builder, AI, Labs & Innovation", company: "Cars24 · Deployment Inc (Co-founder & CEO)",
-    bio: "Leads Cars24 Labs, the AI research, incubation and investment arm backed by a $20 million corpus; has built AI teams from scratch at three companies.",
-    expertise: ["Generative AI", "Large language models", "Computer vision", "Natural language processing", "MLOps", "AI product development"],
-    previously: "Tripadvisor, Zomato, Macquarie Group, EY, SCUPO (founder, acquired)", education: "Queen Mary University of London (MS AI); Maharaja Agrasen Institute of Technology",
-    linkedin: "https://www.linkedin.com/in/guptajayesh3/", photo: "/media/mentors/jayesh.webp", tracks: ["Sovereign AI"],
+    id: "aquib-usmani", name: "Aquib Ahmed Usmani", role: "Builder", company: "Cars24",
+    bio: "Nearly 15 years in software engineering and technology leadership; at MakeMyTrip he pioneered the Myra AI chatbot and led AI-driven CRM and post-sales platforms.",
+    expertise: ["Generative AI", "Software architecture", "Microservices", "Workflow automation", "AI-driven CRM", "Engineering leadership"],
+    previously: "MakeMyTrip, Tata Consultancy Services", education: "Noida Institute of Engineering & Technology (BTech, Computer Science)",
+    linkedin: "https://www.linkedin.com/in/aquib-ahmed-usmani-694a6a47/", photo: "/media/mentors/aquib-usmani.webp", tracks: ["Sovereign AI"],
   },
   {
     id: "himanshu", name: "Himanshu Rathore", role: "Builder, AI & Engineering", company: "Cars24",
