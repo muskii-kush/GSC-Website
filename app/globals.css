@@ -2111,6 +2111,7 @@ main section.s-closing { padding-top: 0 !important; }
 .op-logo img { max-width: 100%; width: auto; object-fit: contain; }
 .op-dpiit { height: 62px; } .op-meity { height: 58px; } .op-cars24 { height: 40px; } .op-spf { height: 66px; }
 .op-sine { height: 60px; } .op-arai { height: 34px; } .op-aic { height: 74px; }
+.op-indigo { height: 70px; } .op-ypoint { height: 58px; } .op-gvfl { height: 64px; }
 .op-card h3 { font-family: var(--f-display); font-weight: 700; font-size: 21px; letter-spacing: -.02em; margin-top: 22px; padding: 0 6px; }
 .op-card p { font-size: 14.5px; line-height: 1.65; color: var(--ink-70); margin-top: 10px; padding: 0 6px; }
 @media (max-width: 1100px) {
@@ -2452,7 +2453,7 @@ html[data-theme="light"] .nav:not(.scrolled) .link-bar { background: transparent
    partners centred on a second row. Phones: three rows. */
 .lb-sarvam { height: 44px; } .lb-hdfc { height: 20px; } .lb-iima { height: 32px; }
 .fl-sarvam { height: 30px; } .fl-hdfc { height: 14px; } .fl-iima { height: 24px; }
-.op-sarvam { height: 64px; } .op-hdfc { height: 26px; } .op-iima { height: 46px; }
+.op-sarvam { height: 64px; } .op-hdfc { height: 26px; } .op-iima { height: 66px; }
 @media (min-width: 761px) {
   .nav { --lb-h: 132px; }
   .lb-inner { flex-wrap: wrap !important; justify-content: center !important; align-content: center; column-gap: 26px !important; row-gap: 8px !important; width: min(var(--max), calc(100% - 40px)) !important; }
@@ -2558,7 +2559,7 @@ html[data-theme="light"] .nav:not(.scrolled) .link-bar { background: transparent
 .nav { --lb-h: 84px !important; }
 .lbm { overflow: hidden; height: var(--lb-h); display: flex; align-items: center;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.lbm-track { display: flex; width: max-content; animation: lbm-scroll 45s linear infinite; }
+.lbm-track { display: flex; width: max-content; animation: lbm-scroll 60s linear infinite; }
 .lbm:hover .lbm-track { animation-play-state: paused; }
 .lbm-set { display: flex; align-items: center; flex: none; }
 .lbm-group { display: flex; align-items: center; gap: 34px; padding: 0 34px; border-right: 1px solid rgba(0, 0, 0, .12); }
@@ -2567,6 +2568,7 @@ html[data-theme="light"] .nav:not(.scrolled) .link-bar { background: transparent
 .lbm-dpiit { height: 50px; } .lbm-meity { height: 44px; }
 .lbm-spf { height: 50px; } .lbm-elevenlabs { height: 17px; } .lbm-sarvam { height: 52px; } .lbm-hdfc { height: 22px; }
 .lbm-sine { height: 40px; } .lbm-arai { height: 23px; } .lbm-aic { height: 46px; } .lbm-iima { height: 38px; }
+.lbm-indigo { height: 40px; } .lbm-ypoint { height: 38px; } .lbm-gvfl { height: 40px; }
 @keyframes lbm-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .lbm { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
@@ -2577,12 +2579,13 @@ html[data-theme="light"] .nav:not(.scrolled) .link-bar { background: transparent
 .more-page { padding-top: 150px !important; }
 @media (max-width: 760px) {
   .nav { --lb-h: 64px !important; }
-  .lbm-track { animation-duration: 32s; }
+  .lbm-track { animation-duration: 43s; }
   .lbm-group { gap: 22px; padding: 0 22px; }
   .lbm-cap { font-size: 8.5px; letter-spacing: .08em; width: 8.5em; }
   .lbm-dpiit { height: 36px; } .lbm-meity { height: 32px; }
   .lbm-spf { height: 36px; } .lbm-elevenlabs { height: 12px; } .lbm-sarvam { height: 38px; } .lbm-hdfc { height: 16px; }
   .lbm-sine { height: 29px; } .lbm-arai { height: 16.5px; } .lbm-aic { height: 33px; } .lbm-iima { height: 28px; }
+  .lbm-indigo { height: 29px; } .lbm-ypoint { height: 27px; } .lbm-gvfl { height: 29px; }
   .banner { padding-top: calc(64px + 28px) !important; }
   .more-page { padding-top: 120px !important; }
 }

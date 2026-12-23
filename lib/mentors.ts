@@ -127,11 +127,11 @@ const MENTOR_LIST: Mentor[] = [
     linkedin: "https://www.linkedin.com/in/raghav-khanna-1037a3a7/", photo: "/media/mentors/raghav-khanna.webp", tracks: ["Mobility & Road Safety"],
   },
   {
-    id: "saransh", name: "Saransh Shukla", role: "Builder, Retail Business", company: "Cars24",
-    bio: "Building Cars24’s retail business since 2021; former UNESCO Youth Peace Ambassador.",
-    expertise: ["Retail business", "Business development", "Marketing", "Programme management", "Leadership"],
-    previously: "OYO, Chizel, Cogniz-EDU", education: "IIT (BHU) Varanasi",
-    linkedin: "https://www.linkedin.com/in/saransh-shukla1351/", photo: "/media/mentors/saransh.webp", tracks: ["Mobility & Road Safety"],
+    id: "siddarth-khandelwal", name: "Siddarth Khandelwal", role: "Builder, Insurance", company: "Cars24",
+    bio: "Building Cars24’s insurance business, Insure24; 11+ years in product across insurance, fintech and retail.",
+    expertise: ["Product management", "Insurance", "Fintech", "Customer journeys", "Recurring payments", "Data analytics"],
+    previously: "Paytm, PolicyBazaar, Myntra Jabong, FabHotels, GirnarSoft", education: "IIT Roorkee",
+    linkedin: "https://www.linkedin.com/in/siddarth-khandelwal-9288b396/", photo: "/media/mentors/siddarth-khandelwal.webp", tracks: ["Mobility & Road Safety"],
   },
   {
     id: "prachi", name: "Prachi Sharma", role: "Builder, Brand & Marketing", company: "Cars24",

@@ -20,6 +20,12 @@ const RIBBON = [
     { src: "/media/arai-amtif.webp", alt: "ARAI-AMTIF", cls: "lbm-arai" },
     { src: "/media/aic-rntu.webp", alt: "AIC-RNTU, Atal Incubation Centre, Rabindranath Tagore University", cls: "lbm-aic" },
   ] },
+  { label: "VC partners", logos: [
+    { src: "/media/indigo-ventures.webp", alt: "IndiGo Ventures", cls: "lbm-indigo" },
+    { src: "/media/y-point.webp", alt: "Y-Point Venture Capital Fund, SINE IIT Bombay", cls: "lbm-ypoint" },
+    { src: "/media/gvfl.webp", alt: "GVFL", cls: "lbm-gvfl" },
+    { src: "/media/iima.webp", alt: "IIMA Ventures", cls: "lbm-iima" },
+  ] },
 ];
 
 export default function Nav({ base = "", page }: { base?: string; page?: "more" | "joining" | "mentors" | "results" }) {

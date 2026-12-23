@@ -462,5 +462,14 @@ export const ourPartners: {
         { name: "AIC-RNTU", logo: "/media/aic-rntu.webp", logoClass: "op-aic", url: "https://aicrntu.com", text: "Atal Incubation Centre at Rabindranath Tagore University, supported by the Atal Innovation Mission, NITI Aayog." },
       ],
     },
+    {
+      label: "VC partners",
+      items: [
+        { name: "IndiGo Ventures", logo: "/media/indigo-ventures.webp", logoClass: "op-indigo", url: "https://www.goindigo.in", text: "The venture capital arm of IndiGo, India’s largest airline, backing early-stage startups in aviation and allied sectors." },
+        { name: "Y-Point", logo: "/media/y-point.webp", logoClass: "op-ypoint", url: "https://sineiitb.org/y-point-fund", text: "The deep-tech venture capital fund started by SINE, IIT Bombay, investing in startups from pre-seed to seed stage." },
+        { name: "GVFL", logo: "/media/gvfl.webp", logoClass: "op-gvfl", url: "https://www.gvfl.com", text: "One of India’s first venture capital firms, founded in Ahmedabad in 1990 and backing early-stage technology companies." },
+        { name: "IIMA Ventures", logo: "/media/iima.webp", logoClass: "op-iima", url: "https://www.iimaventures.com", text: "The startup incubator and early-stage investor at IIM Ahmedabad, formerly CIIE.CO, supporting founders from idea to scale." },
+      ],
+    },
   ],
 };
